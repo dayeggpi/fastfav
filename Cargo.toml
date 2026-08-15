@@ -1,0 +1,25 @@
+[package]
+name = "fastfav"
+version = "0.1.0"
+edition = "2021"
+authors = ["dayeggpi"]
+description = "Quick-launch favorite apps from the systray"
+
+[[bin]]
+name = "fastfav"
+path = "src/main.rs"
+
+[dependencies]
+native-windows-gui = { version = "1.0.13", default-features = false, features = ["cursor", "menu", "tray-notification", "textbox", "list-view", "tabs", "file-dialog", "message-window", "embed-resource"] }
+winreg = "0.10"
+winapi = { version = "0.3", features = ["shellapi", "winuser"] }
+
+[build-dependencies]
+embed-resource = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
